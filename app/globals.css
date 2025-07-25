@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --retro-cyan: #00ffff;
+    --retro-pink: #ff00ff;
+    --retro-yellow: #ffff00;
+    --retro-green: #00ff00;
+    --retro-red: #ff0040;
+    --retro-blue: #0080ff;
+
+    /* Dark theme (default) */
+    --retro-dark: #1a1a2e;
+    --retro-darker: #16213e;
+    --retro-bg-primary: #1a1a2e;
+    --retro-bg-secondary: #16213e;
+    --retro-text-primary: #00ffff;
+    --retro-text-secondary: #ffffff;
+    --retro-border: #00ffff;
+  }
+
+  [data-theme="light"] {
+    /* Light theme */
+    --retro-dark: #f0f0f0;
+    --retro-darker: #ffffff;
+    --retro-bg-primary: #ffffff;
+    --retro-bg-secondary: #f8f9fa;
+    --retro-text-primary: #1a1a2e;
+    --retro-text-secondary: #333333;
+    --retro-border: #00ffff;
+
+    /* Adjust retro colors for light mode */
+    --retro-cyan: #0099cc;
+    --retro-pink: #cc0099;
+    --retro-blue: #0066cc;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply text-foreground;
+    font-family: var(--font-vt323);
+    background-color: var(--retro-bg-primary);
+    color: var(--retro-text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .font-pixel {
+    font-family: var(--font-press-start);
+  }
+
+  .font-terminal {
+    font-family: var(--font-vt323);
+  }
+}
+
+/* Theme-aware retro button styles */
+.retro-button {
+  @apply relative overflow-hidden;
+  background: linear-gradient(45deg, var(--retro-cyan), var(--retro-blue));
+  border: 3px solid var(--retro-cyan);
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.5), inset 0 0 10px rgba(0, 255, 255, 0.2);
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+  transition: all 0.3s ease;
+  z-index: 50;
+  position: relative;
+}
+
+[data-theme="light"] .retro-button {
+  box-shadow: 0 0 10px rgba(0, 153, 204, 0.5), inset 0 0 10px rgba(0, 153, 204, 0.2);
+  text-shadow: 0 0 10px rgba(0, 153, 204, 0.8);
+}
+
+.retro-button:hover {
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.8), inset 0 0 20px rgba(0, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+[data-theme="light"] .retro-button:hover {
+  box-shadow: 0 0 20px rgba(0, 153, 204, 0.8), inset 0 0 20px rgba(0, 153, 204, 0.3);
+}
+
+/* Theme toggle specific styles */
+.theme-toggle {
+  @apply relative overflow-hidden;
+  background: linear-gradient(45deg, var(--retro-pink), var(--retro-yellow));
+  border: 2px solid var(--retro-pink);
+  box-shadow: 0 0 8px rgba(255, 0, 255, 0.4), inset 0 0 8px rgba(255, 0, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.6), inset 0 0 15px rgba(255, 0, 255, 0.3);
+  transform: scale(1.05);
+}
+
+/* Rest of the existing styles remain the same */
+.retro-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.retro-button:hover::before {
+  left: 100%;
+}
+
+/* Glitch text effect - theme aware */
+.glitch {
+  position: relative;
+  color: var(--retro-cyan);
+  font-size: 2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  animation: glitch 2s infinite;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch::before {
+  animation: glitch-1 0.5s infinite;
+  color: var(--retro-pink);
+  z-index: -1;
+}
+
+.glitch::after {
+  animation: glitch-2 0.5s infinite;
+  color: var(--retro-yellow);
+  z-index: -2;
+}
+
+@keyframes glitch {
+  0%,
+  100% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    transform: translate(-2px, -2px);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  80% {
+    transform: translate(2px, -2px);
+  }
+}
+
+@keyframes glitch-1 {
+  0%,
+  100% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(2px, -2px);
+  }
+  40% {
+    transform: translate(-2px, 2px);
+  }
+  60% {
+    transform: translate(-2px, -2px);
+  }
+  80% {
+    transform: translate(2px, 2px);
+  }
+}
+
+@keyframes glitch-2 {
+  0%,
+  100% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, -2px);
+  }
+  40% {
+    transform: translate(2px, -2px);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  80% {
+    transform: translate(-2px, 2px);
+  }
+}
+
+/* Custom scrollbar - theme aware */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--retro-bg-primary);
+  border: 2px solid var(--retro-cyan);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, var(--retro-cyan), var(--retro-pink));
+  border: 1px solid var(--retro-cyan);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, var(--retro-pink), var(--retro-yellow));
+}
+
+.pixel-art {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
